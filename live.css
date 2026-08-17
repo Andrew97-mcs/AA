@@ -1,0 +1,1 @@
+.header-actions{display:flex;align-items:center;gap:10px}.signed-in-as{color:#65708a;font-size:12px}@media(max-width:620px){.signed-in-as{display:none}.header-actions{gap:7px}}
