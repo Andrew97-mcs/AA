@@ -43,7 +43,7 @@ document.addEventListener("click",async e=>{
  const u=e.target.closest("[data-undo]");if(u)await undo(u.dataset.undo);
 });
 $("#login-button").onclick=async()=>{if(user){await db.auth.signOut();user=null;profile=null;render()}else $("#login-dialog").showModal()};
-$("#login-form").onsubmit=async e=>{e.preventDefault();const email=$("#login-email").value.trim();const result=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.href}});if(result.error){toast(result.error.message);return}$("#login-dialog").close();toast("Check your email for the sign-in link.")};
+$("#login-form").onsubmit=async e=>{e.preventDefault();const email=$("#login-email").value.trim();const result=await db.auth.signInWithOtp({email,options:{emailRedirectTo:window.location.origin+"/"}});if(result.error){toast(result.error.message);return}$("#login-dialog").close();toast("Check your email for the sign-in link.")};
 $("#manage-button").onclick=()=>$("#manage-dialog").showModal();$("#history-button").onclick=()=>$("#history-dialog").showModal();document.querySelectorAll(".close-dialog").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 $("#member-form").onsubmit=async e=>{e.preventDefault();if(!user){toast("Sign in as an admin first.");return}const name=$("#member-name").value.trim(),r=await db.from("members").insert({name});if(r.error){toast(r.error.message);return}$("#member-name").value="";await load()};
 $("#leader-form").onsubmit=e=>{e.preventDefault();toast("Leaders sign in with their own email link.")};
